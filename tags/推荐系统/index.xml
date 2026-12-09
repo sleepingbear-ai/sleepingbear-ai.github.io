@@ -6,8 +6,15 @@
     <description>Recent content in 推荐系统 on Welcome to the Blog of SleepingBear</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Sep 2026 10:00:00 -0700</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:35:00 -0800</lastBuildDate>
     <atom:link href="https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？</title>
+      <link>https://sleepingbear-ai.github.io/posts/ultra-hstu/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/posts/ultra-hstu/</guid>
+      <description>&lt;em&gt;Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item+action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。&lt;/em&gt;</description>
+    </item>
     <item>
       <title>Meta HSTU 解释和思考：如何把推荐系统做大</title>
       <link>https://sleepingbear-ai.github.io/posts/hstu/</link>

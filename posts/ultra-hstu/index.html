@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？ | Welcome to the Blog of SleepingBear</title>
+<meta name="keywords" content="ai, 推荐系统, 生成式推荐, hstu, ultra-hstu, ranking, scalinglaw, meta, 人工智能, ai学习, 大模型">
+<meta name="description" content="Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item&#43;action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。">
+<meta name="author" content="">
+<link rel="canonical" href="https://sleepingbear-ai.github.io/posts/ultra-hstu/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://sleepingbear-ai.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://sleepingbear-ai.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://sleepingbear-ai.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://sleepingbear-ai.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://sleepingbear-ai.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://sleepingbear-ai.github.io/posts/ultra-hstu/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="https://sleepingbear-ai.github.io/posts/ultra-hstu/">
+  <meta property="og:site_name" content="Welcome to the Blog of SleepingBear">
+  <meta property="og:title" content="Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？">
+  <meta property="og:description" content="Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item&#43;action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-08T14:35:00-08:00">
+    <meta property="article:modified_time" content="2026-12-08T14:35:00-08:00">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="推荐系统">
+    <meta property="article:tag" content="生成式推荐">
+    <meta property="article:tag" content="Hstu">
+    <meta property="article:tag" content="Ultra-Hstu">
+    <meta property="article:tag" content="Ranking">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？">
+  <meta name="twitter:description" content="Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item&#43;action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://sleepingbear-ai.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？",
+      "item": "https://sleepingbear-ai.github.io/posts/ultra-hstu/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？",
+  "name": "Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？",
+  "description": "Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item+action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。",
+  "keywords": [
+    "ai", "推荐系统", "生成式推荐", "hstu", "ultra-hstu", "ranking", "scalinglaw", "meta", "人工智能", "ai学习", "大模型"
+  ],
+  "articleBody": "Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item+action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。\n论文：Bending the Scaling Law Curve in Large-Scale Recommendation Systems（Ding et al., Meta Recommendation Systems, 2026 年 2 月）\n前作回顾：Meta HSTU 解释和思考：如何把推荐系统做大\nTL;DR 在上一篇 HSTU 解读里，我们看到 Meta 用序列建模重构了推荐系统，并首次在工业级推荐中跑出了 Scaling Law——用户历史越长、网络越深，Ranking 效果越好。\n但真正把原版 HSTU 推向超长序列和更深网络时，成本会迅速失控：原版 HSTU 用的是 O(L²) 的 full self-attention。\nULTRA-HSTU 就是来“掰弯”这条 Scaling 曲线的——用更少的算力换更大的效果提升。它在保持 HSTU 整体 Ranking 框架不变的前提下，做了三类核心升级：\n输入序列优化：把每个 (item, action) 合并成一个 token，序列直接减半；用 Load-Balanced Stochastic Length（LBSL） 解决分布式训练中的 GPU 负载不均。 模型与系统协同设计：用线性复杂度的 Semi-Local Attention（SLA） 替代 O(L²) full self-attention，再配合 FlashAttention-3 风格定制 GPU kernel，以及 BF16/FP8/INT4 混合精度训练和推理。 动态网络拓扑结构：不必让每一个 attention layer 都处理全部历史——Attention Truncation 让 Deeper Attention Layer 只聚焦近期行为子序列，Mixture of Transducers（MoT） 把用户序列分成高频观看和稀疏互动两个子序列，分别建模后再融合。 最终结果：在 16,384 用户序列长度、18 个 Attention layer 的生产级 Ranking 模型上，ULTRA-HSTU 相比原版 HSTU 训练 scaling 效率提升 5.3x、推理提升 21.4x；在线上十亿级用户的视频平台 A/B Test 中，消费指标提升 +4.11%，互动指标最高提升 +8.2%。\n经典的 HSTU 回顾 现代工业级 Ranking 模型逐渐转向基于用户序列的架构：把用户历史行为、上下文特征和候选 item 统一编排成一条 token 序列，经过多层 Attention Block 编码后，再由多任务 Ranking Head 预测完播、点赞、分享等概率。\n基于用户序列的 Ranking 整体架构：原版 HSTU 与 ULTRA-HSTU 共享这一高层框架。\n在上一篇 HSTU 解读里，我们介绍了 Meta 的经典 HSTU（Hierarchical Sequential Transduction Units） 如何把 Ranking 变成因果序列建模（causal sequence modeling）：\n原版 HSTU 的 Ranking 架构。\nFeature Preprocessing：把用户交互历史和变化较慢的 Categorical Features 按时间合并成一条序列，将 item 和 action token 交替排列（Φ₀, a₀, Φ₁, a₁, …），末尾拼上待打分的候选 item。 Stacked HSTU Blocks：用多层结构相同的因果 HSTU Layer 处理整条序列。 Multi-Task Ranking Head：取每个候选 item 位置的最终 Hidden States，并行预测多种互动概率。 在单个 HSTU Block 内部，输入先通过 Linear Projection 生成 U、V、Q、K。与标准 Transformer 不同，HSTU 不用全序列 Softmax，而是让 Q、K 加上相对位置和时间 bias 后做 Pointwise SiLU Self-Attention（保留用户兴趣强度）；聚合 V 并经过 LayerNorm 后，再通过门控向量 U（Element-wise Gating）做特征交互，最后加回 Residual Connection：\n单个 HSTU Block 的内部结构。\nULTRA-HSTU 的三大核心改进 ULTRA-HSTU 保持上述整体 Ranking 框架不变，围绕输入序列、Attention 与系统实现、网络拓扑结构做了三大升级：\n论文 Figure 2（Ding et al., 2026, CC BY 4.0）。图 (a) 从下往上展示完整 Forward Process，图 (b)–(d) 对应 ULTRA-HSTU 相比原版 HSTU 的三项核心架构升级。\n1. 输入序列优化：减半长度 + 均衡 GPU 负载 把 Item 和 Action 合并成一个 Token 原版 HSTU 把 item 和用户 action 交替排成两个 token；ULTRA-HSTU 直接把两者的 embedding 相加，合并成一个 token：\n原版 HSTU: [视频A] → [点赞] → [视频B] → [跳过] → [候选视频C] （5 个 token） ULTRA-HSTU: [视频A + 点赞] → [视频B + 跳过] → [候选视频C + 0] （3 个 token） 同时，每个 action 位置可以打包更丰富的信号——包括隐式反馈（观看时长、完播率）、显式反馈（点赞、分享）以及用户上下文。\n序列长度减半后，dense attention 的理论计算量直接降低 4 倍，而且不会损失效果。\n在 3,072 长度的 Ablation Study 中，仅这一项改动就减少了 32.5% 训练 FLOPs 和 63.5% 推理 FLOPs。\nLoad-Balanced Stochastic Length（LBSL） 原版 HSTU 会用 Stochastic Length（SL）随机截断部分长序列，缩减用户序列长度以减小训练成本。但在多卡同步训练中，如果每张 GPU 各自随机采样，很容易出现 straggler（慢卡拖累） 问题：某张卡刚好抽到一堆超长序列，其他卡只能干等它算完。\nLBSL 的解法很直观：给每张 GPU 设定相同的计算预算，依次检查当前 batch 里的每个 Training Example（User Sequence）——只要加上完整序列不超预算，就完整保留；一旦预算用完，就把该 batch 里剩下的序列统一截短。\n例如，假设每张 GPU 的计算预算是 6K token，被缩短的序列统一截成 1K：\nGPU 1（长序列批次）：[4K, 4K, 4K] → 保留 1 条、缩短 2 条 → [4K, 1K, 1K] = 6K GPU 2（短序列批次）：[2K, 2K, 2K] → 3 条全部完整保留 → [2K, 2K, 2K] = 6K 这样，两张 GPU 每步的工作量基本一致，整体平均训练长度也没变。在 512 张 GPU 的训练集群上，LBSL 让端到端训练提速 15%，模型质量无损。\n2. 模型与系统协同设计：线性 Self-Attention + 硬件级加速 Semi-Local Attention（SLA）：保留历史交互的线性 Attention 面对超长序列，业界常见两种思路：要么强制使用 O(L²) 的 full self-attention（其中 L 是序列长度），算力昂贵；要么使用 O(L) linear cross-attention（比如抖音的 STCA），只让 Candidate Attend 历史，虽然计算复杂度降到了线性，但历史事件之间完全不交互（Attend），模型表达能力减弱。\nULTRA-HSTU 提出了折中但高效的 Semi-Local Attention（SLA），由两个窗口组成：\nLocal sliding window（K₁）：每个历史 token 只看它前面最近的 K₁ 个 token，用来捕捉短期内的连续兴趣。 Global window（K₂）：用户最近的 K₂ 条行为以及候选 item，会 Global Attend 整条历史序列，用来召回长期偏好。 SLA 在 O(L²) full self-attention 和 O(L) cross-attention 之间找到了极佳的平衡点。\n当 K₁ 和 K₂ 固定时，总复杂度从 O(L²) 降到了线性 O(L · (K₁ + K₂))。Meta 的 Ablation Study 也揭示了一个很关键的结论——全局窗口 K₂ 比局部窗口 K₁ 重要得多：\n关掉局部窗口（K₁ = 0）：C-NE（消费类任务的 Normalized Entropy，即模型的 cross-entropy 除以“只按平均正样本率预测”基线的 cross-entropy，越低越好）仅变差 0.03%； 关掉全局窗口（K₂ = 0）：C-NE 变差 0.35%（严重了 10 倍以上）。 单靠 SLA 一项，就比原版 HSTU 带来了 2.7x 的训练和 5.1x 的推理 scaling 效率提升。\n针对 GPU 硬件的系统优化 算力（FLOPs）省下来之后，真实瓶颈往往会转移到显存带宽和 kernel 效率上。Meta 为 SLA 配套做了三项底层工程优化：\n16/8/4-bit 混合精度：数值敏感的算子保持 BF16，Dense Linear Layers 跑 FP8，线上推理时把庞大的稀疏 embedding table 量化（Quantization）成 groupwise INT4——带来 +10% 训练 Throughput 和 +40% 推理 Throughput。 定制 FlashAttention-3 风格 SLA Kernel：在 NVIDIA H100 和 AMD MI300X 上专门实现 HSTU Pointwise SiLU Attention，并直接跳过 SLA 中被 mask 掉的块，kernel 速度提升约 2x。 Rematerialization + Jagged Tensor：Backpropagation 时不缓存中间的 U/Q/K/V/Y 等 big vectors 而是按需重算，加上无 padding 的 Jagged Tensor，把每层 HBM 显存占用从 7 GB 降到 2.3 GB（减少 67%），且几乎不拖慢速度。 这三项系统优化叠加在一起，在完全相同的模型上又多榨出了 +70% 训练 Throughput 和 +50% 推理 Throughput。\n3. 动态网络拓扑结构：把算力花在刀刃上 即使 attention 变成了线性，如果 18 个 Attention Layers 都要扫完 16,384 个 token，计算量依然很大。ULTRA-HSTU 提出了一个非常务实的问题：真的需要每一层都看完整用户历史吗？\n论文给出了两种动态拓扑结构设计：\n把有限的算力优先分配给最近的行为和高价值信号。\nAttention Truncation（线上 18 层模型采用） Attention Truncation 把模型分成前后两段：先用前 N₁ 个 Attention Layer 处理完整的 L 条历史（如 16,384 条），让早期历史信息汇总到近期行为和候选 item 中；接着直接截断早期历史，只保留最近的 L′ 条行为（如 512 条）和候选 item，再交给后面的 N₂ 个 Attention Layer 进一步建模。\n在 3,072 序列长度（截断后保留最近 L′ = 512）的实验中，Attention Truncation 将推理 scaling 效率提升了 3.4x。例如，把 6 层全序列模型换成“前 3 层全序列（N₁ = 3）+ 后 6 层截断序列（N₂ = 6）”（共 9 层）后，推理 FLOPs 反而减少了 38%，同时消费指标持平、互动指标更高。\nMixture of Transducers（MoT） 在真实的 short video feed 里，用户可能刷过上千条视频（看完或划走），但真正点赞、评论、分享的可能只有几十条。如果全部塞进同一个用户序列，稀疏但高价值的互动信号很容易被海量的普通浏览淹没。\nMoT 把历史拆成两条独立的序列——消费序列（C-seq） 和 互动序列（E-seq），分别用独立的 HSTU encoder 编码，最后再融合（Fuse）两者的表示。这样一来，稀有的点赞和分享就拥有了专属的序列空间：相比 16K 单序列 HSTU，“10K C-seq + 3K E-seq” 的 MoT 让互动指标 E-NE 改善了 0.30%，同时推理 FLOPs 暴降 69%。\n一表总结：原版 HSTU vs ULTRA-HSTU 维度 原版 HSTU (2024) ULTRA-HSTU (2026) 序列规模 最长 8,192 token（约 4K 次交互） 最长 16,384 次交互（线上 18 层） 输入表示 Item 与 Action 交替（2L 个 token） Item + Action 合并（L 个 token，候选 action=0） 训练长度采样 各 GPU 独立 Stochastic Length（易负载不均） Load-Balanced Stochastic Length（LBSL） Attention 机制 Full causal self-attention：O(L²) Semi-Local Attention：O(L · (K₁ + K₂)) 网络深度拓扑结构 所有层均处理全序列 Attention Truncation（前层用全序列、后层用短序列）或 MoT（分为子序列） 底层实现与精度 Triton FlashAttention-2，BF16 定制 FlashAttention-3 SLA（H100/MI300X），BF16/FP8/INT4，HBM 降 67% 实验与线上结果 本节离线评估使用前文提到的 C-NE（消费，如完播）和 E-NE（互动，如分享），越低越好。在 Meta 的生产规模下，0.03%–0.05% 的 NE 改善就已经非常显著。\n1. 掰弯 Scaling 曲线 在超过 60 亿样本的工业数据集上，固定模型宽度（d = 512），把历史长度从 3K 扩到 16K、层数扩到 18 层：\n更陡峭的曲线意味着“每一份算力都能换来更多的效果提升”。（论文 Figure 1）\n模型 历史长度 层数 Δ C-NE（对比 3K HSTU） 训练 TFLOP 推理 TFLOP 原版 HSTU 3,072 6 0.00% 0.085 0.118 原版 HSTU 16,384 10 −0.44% 1.584 4.692 ULTRA-HSTU 16,384 18 −0.78% 0.639（−59.7%） 0.436（−90.7%） 数据节选自论文 Table 2，Δ C-NE 越低越好。\n在 16K 用户序列长度下，18 层的 ULTRA-HSTU 拿到了接近原版 HSTU 两倍的 C-NE 收益（−0.78% vs −0.44%），但训练算力少了 59.7%，推理算力更是狂省 90.7%。\n2. 同等算力对比：Self-Attention 依然明显强于 Cross-Attention 在 3,072 序列长度、相同 FLOPs 预算下，ULTRA-HSTU 全面领先各类长短序列 Baseline Models（表中正值表示比 ULTRA-HSTU 差）：\n模型 Attention 类型 Δ C-NE Δ E-NE ULTRA-HSTU 稀疏 Self-Attention（SLA） 0.00% 0.00% 原版 HSTU Full Self-Attention +0.43% +0.04% Transformer Full Self-Attention +0.57% +0.59% STCA（抖音） Cross-Attention +0.94% +0.74% SASRec Self-Attention +1.12% +1.28% DIN Target-aware Pooling +1.41% +1.91% 数据来自论文 Table 1。\n这里最值得注意的结论是：在同等算力下，保留历史间交互的 self-attention 显著优于纯 cross-attention（STCA），消费和互动分别拉开 0.94% 和 0.74% 的差距；而 ULTRA-HSTU 又因为把算力省下来堆进了更深的层数，比原版 HSTU 多赢出 0.43% C-NE。\n3. 线上 A/B Test Meta 在日活数十亿的视频推荐平台上，用数百张 H100 训练的 18 层 ULTRA-HSTU 替换了线上原版 HSTU，经过 30 天 A/B Test：\n消费指标（如观看时长 / 完播）：+4.11% 三项互动指标（点赞 / 评论 / 分享）：+2.27% / +4.34% / +8.2% 我的一些想法 1. 把算力花在信噪比最高的地方 ULTRA-HSTU 的几项核心模型设计，其实共享同一个思路——按信息价值分配算力：\n让最近的行为通过全局窗口（K₂）attend 整条历史，早期历史只做局部 attend（K₁）； 用 Attention Truncation 让更深的 Attention Layers 只处理近期行为子序列和候选 item； 用 MoT 把稀疏高价值的点赞分享从海量浏览里“抢救”出来单独建模。 2. 局限与问题 系统工程门槛极高：这套惊人的 Throughput 增益离不开针对 H100/MI300X 手写的 SLA GPU kernel、融合 FP8 GEMM、INT4 推理 Quantization 和自定义 Rematerialization。在 Meta 的集群规模下投入产出比极高，但如果这些底层代码不开源，中小团队很难完整复现。 Self-Attention + Cross-Attention 混合架构会怎样？ 论文对比了纯 self-attention 和纯 cross-attention。如果前几层用 self-attention 建模历史上下文，后面深层换成 cross-attention 给候选打分，在同等算力下能不能找到更优解？这会是一个很有意思的实验。 依然依赖超大的 Atomic Item ID 表：和上一篇 HSTU 中提到的问题一样，ULTRA-HSTU 依然建立在庞大的 item ID embedding table 之上（大到 CPU 到 GPU 的传输都成了瓶颈，不得不上 INT4 Quantization）。未来如果能把 ULTRA-HSTU 高效的长序列骨架，和 TIGER、OneRec、PLUM 中的 Semantic ID 结合起来，或许能同时解决冷启动和显存压力。 3. 行业大趋势 现在工业界做超长用户序列 Ranking，已经分化出两条清晰路线：一条是以字节抖音 STCA 为代表的 Cross-Attention 路线，彻底放弃历史间交互，换取极致的 O(L) 速度；另一条则是 Meta ULTRA-HSTU 代表的 稀疏 Self-Attention + Model-System Co-Design 路线，在保住 Self-Attention 表达力的同时，通过 SLA、Attention Truncation 和定制 GPU kernel，让超长用户序列 Self-Attention 建模成为现实。\n大推荐系统正在走上和 LLM（如 DeepSeek-V2/V3）类似的道路——算法建模、大规模 ML Infra 和底层硬件的深度协同设计。\n参考文献 Ding et al. Bending the Scaling Law Curve in Large-Scale Recommendation Systems (ULTRA-HSTU). Meta Recommendation Systems, arXiv, 2026。 Zhai et al. Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU). ICML 2024。— 我的解读 Guan et al. Make It Long, Keep It Fast: End-to-End 10K Long User Behavior Sequence Modeling for Billion-Scale Douyin Recommendation (STCA). ByteDance, WWW 2026。 Shah et al. FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision. NeurIPS 2024。 DeepSeek-AI. DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model. arXiv 2024。 #ai #推荐系统 #生成式推荐 #hstu #ultra-hstu #ranking #scalinglaw #meta #人工智能 #ai学习 #大模型\n如果你觉得本文有帮助，欢迎点赞关注支持！\nIf you like this post, consider star the repo.\n",
+  "wordCount" : "1137",
+  "inLanguage": "en",
+  "datePublished": "2026-12-08T14:35:00-08:00",
+  "dateModified": "2026-12-08T14:35:00-08:00",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sleepingbear-ai.github.io/posts/ultra-hstu/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Welcome to the Blog of SleepingBear",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sleepingbear-ai.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://sleepingbear-ai.github.io/" accesskey="h" title="Welcome to the Blog of SleepingBear (Alt + H)">Welcome to the Blog of SleepingBear</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Meta ULTRA-HSTU 解释和思考：2026 年的 HSTU 进化到哪一步了？
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-12-08 14:35:00 -0800 PST'>December 8, 2026</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p><em>Meta 在 2026 年推出了 HSTU 的升级版 ULTRA-HSTU：通过合并 item+action token、线性复杂度的 Semi-Local Attention、Attention Truncation、Mixture of Transducers 以及底层硬件协同优化，把 Self-Attention Ranking 模型推到了 16,384 条用户历史和 18 层网络，训练和推理的 scaling 效率分别提升 5.3 倍和 21.4 倍。</em></p>
+<p>论文：<strong><a href="https://arxiv.org/abs/2602.16986">Bending the Scaling Law Curve in Large-Scale Recommendation Systems</a></strong>（Ding et al., Meta Recommendation Systems, 2026 年 2 月）</p>
+<p>前作回顾：<strong><a href="../hstu/">Meta HSTU 解释和思考：如何把推荐系统做大</a></strong></p>
+<hr>
+<h2 id="tldr">TL;DR<a hidden class="anchor" aria-hidden="true" href="#tldr">#</a></h2>
+<p>在<a href="../hstu/">上一篇 HSTU 解读</a>里，我们看到 Meta 用序列建模重构了推荐系统，并首次在工业级推荐中跑出了 <strong>Scaling Law</strong>——用户历史越长、网络越深，Ranking 效果越好。</p>
+<p>但真正把原版 HSTU 推向超长序列和更深网络时，成本会迅速失控：原版 HSTU 用的是 <code>O(L²)</code> 的 full self-attention。</p>
+<p><strong>ULTRA-HSTU</strong> 就是来“掰弯”这条 Scaling 曲线的——用更少的算力换更大的效果提升。它在保持 HSTU 整体 Ranking 框架不变的前提下，做了三类核心升级：</p>
+<ol>
+<li><strong>输入序列优化</strong>：把每个 <code>(item, action)</code> 合并成一个 token，序列直接减半；用 <strong>Load-Balanced Stochastic Length（LBSL）</strong> 解决分布式训练中的 GPU 负载不均。</li>
+<li><strong>模型与系统协同设计</strong>：用线性复杂度的 <strong>Semi-Local Attention（SLA）</strong> 替代 <code>O(L²)</code> full self-attention，再配合 FlashAttention-3 风格定制 GPU kernel，以及 BF16/FP8/INT4 混合精度训练和推理。</li>
+<li><strong>动态网络拓扑结构</strong>：不必让每一个 attention layer 都处理全部历史——<strong>Attention Truncation</strong> 让 Deeper Attention Layer 只聚焦近期行为子序列，<strong>Mixture of Transducers（MoT）</strong> 把用户序列分成高频观看和稀疏互动两个子序列，分别建模后再融合。</li>
+</ol>
+<p>最终结果：在 <strong>16,384</strong> 用户序列长度、<strong>18 个 Attention layer</strong> 的生产级 Ranking 模型上，ULTRA-HSTU 相比原版 HSTU 训练 scaling 效率提升 <strong>5.3x</strong>、推理提升 <strong>21.4x</strong>；在线上十亿级用户的视频平台 A/B Test 中，消费指标提升 <strong>+4.11%</strong>，互动指标最高提升 <strong>+8.2%</strong>。</p>
+<hr>
+<h2 id="经典的-hstu-回顾">经典的 HSTU 回顾<a hidden class="anchor" aria-hidden="true" href="#经典的-hstu-回顾">#</a></h2>
+<p>现代工业级 Ranking 模型逐渐转向基于用户序列的架构：把用户历史行为、上下文特征和候选 item 统一编排成一条 token 序列，经过多层 Attention Block 编码后，再由多任务 Ranking Head 预测完播、点赞、分享等概率。</p>
+<p><img alt="基于用户序列的推荐 Ranking 整体架构：原始上下文特征、按时间排列的用户历史行为和候选 item 经过 Feature Preprocessor 变成统一 token 序列，送入 N 层堆叠的 Attention Block，最后用候选位置的 Hidden States 经过多任务 Ranking Head 预测完播、点赞、分享、评论等概率。" loading="lazy" src="/posts/ultra-hstu/sequence-ranking-architecture.svg"></p>
+<p><em>基于用户序列的 Ranking 整体架构：原版 HSTU 与 ULTRA-HSTU 共享这一高层框架。</em></p>
+<p>在<a href="../hstu/">上一篇 HSTU 解读</a>里，我们介绍了 Meta 的经典 <strong>HSTU（Hierarchical Sequential Transduction Units）</strong> 如何把 Ranking 变成因果序列建模（causal sequence modeling）：</p>
+<p><img alt="原版 HSTU Ranking 架构：交替排列的 item 和 action token 经过因果 HSTU 序列编码器和多任务 Ranking Head，在每个 item 位置预测用户互动。" loading="lazy" src="/posts/ultra-hstu/ranking-transduction.svg"></p>
+<p><em>原版 HSTU 的 Ranking 架构。</em></p>
+<ul>
+<li><strong>Feature Preprocessing</strong>：把用户交互历史和变化较慢的 Categorical Features 按时间合并成一条序列，将 item 和 action token 交替排列（<code>Φ₀, a₀, Φ₁, a₁, …</code>），末尾拼上待打分的候选 item。</li>
+<li><strong>Stacked HSTU Blocks</strong>：用多层结构相同的因果 HSTU Layer 处理整条序列。</li>
+<li><strong>Multi-Task Ranking Head</strong>：取每个候选 item 位置的最终 Hidden States，并行预测多种互动概率。</li>
+</ul>
+<p>在单个 HSTU Block 内部，输入先通过 Linear Projection 生成 <code>U、V、Q、K</code>。与标准 Transformer 不同，HSTU 不用全序列 Softmax，而是让 <code>Q</code>、<code>K</code> 加上相对位置和时间 bias 后做 <strong>Pointwise SiLU Self-Attention</strong>（保留用户兴趣强度）；聚合 <code>V</code> 并经过 LayerNorm 后，再通过门控向量 <code>U</code>（Element-wise Gating）做特征交互，最后加回 Residual Connection：</p>
+<p><img alt="单个 HSTU Block 内部结构：输入联合投影为 U、V、Q、K；Q 和 K 结合位置与时间 bias 计算 pointwise SiLU attention；聚合 V 后经 LayerNorm，与 U 门控相乘并输出回残差流。" loading="lazy" src="/posts/ultra-hstu/hstu-layer.svg"></p>
+<p><em>单个 HSTU Block 的内部结构。</em></p>
+<hr>
+<h2 id="ultra-hstu-的三大核心改进">ULTRA-HSTU 的三大核心改进<a hidden class="anchor" aria-hidden="true" href="#ultra-hstu-的三大核心改进">#</a></h2>
+<p>ULTRA-HSTU 保持上述整体 Ranking 框架不变，围绕<strong>输入序列</strong>、<strong>Attention 与系统实现</strong>、<strong>网络拓扑结构</strong>做了三大升级：</p>
+<p><img alt="ULTRA-HSTU 整体模型架构：（a）Feature Preprocessor、多层堆叠的 STU Block 与多任务输出头；（b）合并后的 item+action token（候选 action 置零）；（c）Semi-Local Attention mask；（d）前 N1 层与深层 N2 层之间的 Attention Truncation。" loading="lazy" src="/posts/ultra-hstu/model-design.png"></p>
+<p><em>论文 <a href="https://arxiv.org/pdf/2602.16986v2#page=4">Figure 2</a>（Ding et al., 2026, CC BY 4.0）。图 (a) 从下往上展示完整 Forward Process，图 (b)–(d) 对应 ULTRA-HSTU 相比原版 HSTU 的三项核心架构升级。</em></p>
+<h3 id="1-输入序列优化减半长度--均衡-gpu-负载">1. 输入序列优化：减半长度 + 均衡 GPU 负载<a hidden class="anchor" aria-hidden="true" href="#1-输入序列优化减半长度--均衡-gpu-负载">#</a></h3>
+<h4 id="把-item-和-action-合并成一个-token">把 Item 和 Action 合并成一个 Token<a hidden class="anchor" aria-hidden="true" href="#把-item-和-action-合并成一个-token">#</a></h4>
+<p>原版 HSTU 把 item 和用户 action 交替排成两个 token；ULTRA-HSTU 直接把两者的 embedding 相加，合并成一个 token：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>原版 HSTU:   [视频A] → [点赞] → [视频B] → [跳过] → [候选视频C]              （5 个 token）
+</span></span><span style="display:flex;"><span>ULTRA-HSTU:  [视频A + 点赞] → [视频B + 跳过] → [候选视频C + 0]              （3 个 token）
+</span></span></code></pre></div><p>同时，每个 action 位置可以打包更丰富的信号——包括隐式反馈（观看时长、完播率）、显式反馈（点赞、分享）以及用户上下文。</p>
+<p><img alt="原版 HSTU 交替排列 item 和 action，两条历史加一个候选需要 5 个 token；ULTRA-HSTU 把每个事件的 item 与 action embedding 相加，候选 action 置零，序列长度直接减半。" loading="lazy" src="/posts/ultra-hstu/input-merging.svg"></p>
+<p><em>序列长度减半后，dense attention 的理论计算量直接降低 4 倍，而且不会损失效果。</em></p>
+<p>在 3,072 长度的 Ablation Study 中，仅这一项改动就减少了 <strong>32.5%</strong> 训练 FLOPs 和 <strong>63.5%</strong> 推理 FLOPs。</p>
+<h4 id="load-balanced-stochastic-lengthlbsl">Load-Balanced Stochastic Length（LBSL）<a hidden class="anchor" aria-hidden="true" href="#load-balanced-stochastic-lengthlbsl">#</a></h4>
+<p>原版 HSTU 会用 Stochastic Length（SL）随机截断部分长序列，缩减用户序列长度以减小训练成本。但在多卡同步训练中，如果每张 GPU 各自随机采样，很容易出现 <strong>straggler（慢卡拖累）</strong> 问题：某张卡刚好抽到一堆超长序列，其他卡只能干等它算完。</p>
+<p>LBSL 的解法很直观：<strong>给每张 GPU 设定相同的计算预算</strong>，依次检查当前 batch 里的每个 Training Example（User Sequence）——只要加上完整序列不超预算，就完整保留；一旦预算用完，就把该 batch 里剩下的序列统一截短。</p>
+<p>例如，假设每张 GPU 的计算预算是 <strong>6K token</strong>，被缩短的序列统一截成 <strong>1K</strong>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>GPU 1（长序列批次）：[4K, 4K, 4K] → 保留 1 条、缩短 2 条 → [4K, 1K, 1K] = 6K
+</span></span><span style="display:flex;"><span>GPU 2（短序列批次）：[2K, 2K, 2K] → 3 条全部完整保留     → [2K, 2K, 2K] = 6K
+</span></span></code></pre></div><p>这样，两张 GPU 每步的工作量基本一致，整体平均训练长度也没变。在 512 张 GPU 的训练集群上，LBSL 让端到端训练提速 <strong>15%</strong>，模型质量无损。</p>
+<hr>
+<h3 id="2-模型与系统协同设计线性-self-attention--硬件级加速">2. 模型与系统协同设计：线性 Self-Attention + 硬件级加速<a hidden class="anchor" aria-hidden="true" href="#2-模型与系统协同设计线性-self-attention--硬件级加速">#</a></h3>
+<h4 id="semi-local-attentionsla保留历史交互的线性-attention">Semi-Local Attention（SLA）：保留历史交互的线性 Attention<a hidden class="anchor" aria-hidden="true" href="#semi-local-attentionsla保留历史交互的线性-attention">#</a></h4>
+<p>面对超长序列，业界常见两种思路：要么强制使用 <code>O(L²)</code> 的 full self-attention（其中 <code>L</code> 是序列长度），算力昂贵；要么使用 <strong><code>O(L)</code> linear cross-attention</strong>（比如抖音的 STCA），只让 Candidate Attend 历史，虽然计算复杂度降到了线性，但历史事件之间完全不交互（Attend），模型表达能力减弱。</p>
+<p>ULTRA-HSTU 提出了折中但高效的 <strong>Semi-Local Attention（SLA）</strong>，由两个窗口组成：</p>
+<ul>
+<li><strong>Local sliding window（<code>K₁</code>）</strong>：每个历史 token 只看它前面最近的 <code>K₁</code> 个 token，用来捕捉短期内的连续兴趣。</li>
+<li><strong>Global window（<code>K₂</code>）</strong>：用户最近的 <code>K₂</code> 条行为以及候选 item，会 <strong>Global Attend</strong> 整条历史序列，用来召回长期偏好。</li>
+</ul>
+<p><img alt="三种 attention mask 对比：原版 HSTU 是完整的下三角矩阵，复杂度 O(L²)；STCA 等 cross-attention 只算最底部的候选行，复杂度 O(L) 但没有历史间交互；ULTRA-HSTU 的 SLA 结合了宽为 K1 的局部带和高为 K2 的底部全局带，保持深度 self-attention 的同时把复杂度降到线性 O(L(K1+K2))。" loading="lazy" src="/posts/ultra-hstu/semi-local-attention.svg"></p>
+<p><em>SLA 在 <code>O(L²)</code> full self-attention 和 <code>O(L)</code> cross-attention 之间找到了极佳的平衡点。</em></p>
+<p>当 <code>K₁</code> 和 <code>K₂</code> 固定时，总复杂度从 <code>O(L²)</code> 降到了线性 <strong><code>O(L · (K₁ + K₂))</code></strong>。Meta 的 Ablation Study 也揭示了一个很关键的结论——<strong>全局窗口 <code>K₂</code> 比局部窗口 <code>K₁</code> 重要得多</strong>：</p>
+<ul>
+<li>关掉局部窗口（<code>K₁ = 0</code>）：<strong>C-NE</strong>（消费类任务的 Normalized Entropy，即模型的 cross-entropy 除以“只按平均正样本率预测”基线的 cross-entropy，越低越好）仅变差 <strong>0.03%</strong>；</li>
+<li>关掉全局窗口（<code>K₂ = 0</code>）：C-NE 变差 <strong>0.35%</strong>（严重了 10 倍以上）。</li>
+</ul>
+<p>单靠 SLA 一项，就比原版 HSTU 带来了 <strong>2.7x</strong> 的训练和 <strong>5.1x</strong> 的推理 scaling 效率提升。</p>
+<h4 id="针对-gpu-硬件的系统优化">针对 GPU 硬件的系统优化<a hidden class="anchor" aria-hidden="true" href="#针对-gpu-硬件的系统优化">#</a></h4>
+<p>算力（FLOPs）省下来之后，真实瓶颈往往会转移到显存带宽和 kernel 效率上。Meta 为 SLA 配套做了三项底层工程优化：</p>
+<ul>
+<li><strong>16/8/4-bit 混合精度</strong>：数值敏感的算子保持 BF16，Dense Linear Layers 跑 FP8，线上推理时把庞大的稀疏 embedding table 量化（Quantization）成 groupwise INT4——带来 <strong>+10%</strong> 训练 Throughput 和 <strong>+40%</strong> 推理 Throughput。</li>
+<li><strong>定制 FlashAttention-3 风格 SLA Kernel</strong>：在 NVIDIA H100 和 AMD MI300X 上专门实现 HSTU Pointwise SiLU Attention，并直接跳过 SLA 中被 mask 掉的块，kernel 速度提升约 <strong>2x</strong>。</li>
+<li><strong>Rematerialization + Jagged Tensor</strong>：Backpropagation 时不缓存中间的 <code>U/Q/K/V/Y</code> 等 big vectors 而是按需重算，加上无 padding 的 Jagged Tensor，把每层 HBM 显存占用从 <strong>7 GB 降到 2.3 GB（减少 67%）</strong>，且几乎不拖慢速度。</li>
+</ul>
+<p>这三项系统优化叠加在一起，在<strong>完全相同的模型</strong>上又多榨出了 <strong>+70%</strong> 训练 Throughput 和 <strong>+50%</strong> 推理 Throughput。</p>
+<hr>
+<h3 id="3-动态网络拓扑结构把算力花在刀刃上">3. 动态网络拓扑结构：把算力花在刀刃上<a hidden class="anchor" aria-hidden="true" href="#3-动态网络拓扑结构把算力花在刀刃上">#</a></h3>
+<p>即使 attention 变成了线性，如果 18 个 Attention Layers 都要扫完 16,384 个 token，计算量依然很大。ULTRA-HSTU 提出了一个非常务实的问题：<strong>真的需要每一层都看完整用户历史吗？</strong></p>
+<p>论文给出了两种动态拓扑结构设计：</p>
+<p><img alt="ULTRA-HSTU 的两种动态拓扑结构设计。左侧 Attention Truncation 先在完整序列 L 上跑 N1 层，再截断早期历史，只在最近 L&rsquo; 条事件和候选上跑更深的 N2 层；右侧 Mixture of Transducers 把密集的消费序列和稀疏的互动序列交给各自独立的 HSTU encoder 处理后再融合。" loading="lazy" src="/posts/ultra-hstu/dynamic-topology.svg"></p>
+<p><em>把有限的算力优先分配给最近的行为和高价值信号。</em></p>
+<h4 id="attention-truncation线上-18-层模型采用">Attention Truncation（线上 18 层模型采用）<a hidden class="anchor" aria-hidden="true" href="#attention-truncation线上-18-层模型采用">#</a></h4>
+<p>Attention Truncation 把模型分成前后两段：先用前 <code>N₁</code> 个 Attention Layer 处理完整的 <code>L</code> 条历史（如 16,384 条），让早期历史信息汇总到近期行为和候选 item 中；接着直接截断早期历史，只保留最近的 <code>L′</code> 条行为（如 512 条）和候选 item，再交给后面的 <code>N₂</code> 个 Attention Layer 进一步建模。</p>
+<p>在 3,072 序列长度（截断后保留最近 <code>L′ = 512</code>）的实验中，Attention Truncation 将推理 scaling 效率提升了 <strong>3.4x</strong>。例如，把 6 层全序列模型换成“前 3 层全序列（<code>N₁ = 3</code>）+ 后 6 层截断序列（<code>N₂ = 6</code>）”（共 9 层）后，推理 FLOPs 反而减少了 <strong>38%</strong>，同时消费指标持平、互动指标更高。</p>
+<h4 id="mixture-of-transducersmot">Mixture of Transducers（MoT）<a hidden class="anchor" aria-hidden="true" href="#mixture-of-transducersmot">#</a></h4>
+<p>在真实的 short video feed 里，用户可能刷过上千条视频（看完或划走），但真正点赞、评论、分享的可能只有几十条。如果全部塞进同一个用户序列，稀疏但高价值的互动信号很容易被海量的普通浏览淹没。</p>
+<p>MoT 把历史拆成两条独立的序列——<strong>消费序列（C-seq）</strong> 和 <strong>互动序列（E-seq）</strong>，分别用独立的 HSTU encoder 编码，最后再融合（Fuse）两者的表示。这样一来，稀有的点赞和分享就拥有了专属的序列空间：相比 16K 单序列 HSTU，“10K C-seq + 3K E-seq” 的 MoT 让互动指标 <strong>E-NE</strong> 改善了 <strong>0.30%</strong>，同时推理 FLOPs 暴降 <strong>69%</strong>。</p>
+<hr>
+<h2 id="一表总结原版-hstu-vs-ultra-hstu">一表总结：原版 HSTU vs ULTRA-HSTU<a hidden class="anchor" aria-hidden="true" href="#一表总结原版-hstu-vs-ultra-hstu">#</a></h2>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">维度</th>
+					<th style="text-align: left">原版 HSTU (2024)</th>
+					<th style="text-align: left">ULTRA-HSTU (2026)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">序列规模</td>
+					<td style="text-align: left">最长 8,192 token（约 4K 次交互）</td>
+					<td style="text-align: left">最长 <strong>16,384 次交互</strong>（线上 <strong>18 层</strong>）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">输入表示</td>
+					<td style="text-align: left">Item 与 Action 交替（<code>2L</code> 个 token）</td>
+					<td style="text-align: left">Item + Action 合并（<code>L</code> 个 token，候选 action=0）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">训练长度采样</td>
+					<td style="text-align: left">各 GPU 独立 Stochastic Length（易负载不均）</td>
+					<td style="text-align: left">Load-Balanced Stochastic Length（LBSL）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Attention 机制</td>
+					<td style="text-align: left">Full causal self-attention：<code>O(L²)</code></td>
+					<td style="text-align: left">Semi-Local Attention：<code>O(L · (K₁ + K₂))</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">网络深度拓扑结构</td>
+					<td style="text-align: left">所有层均处理全序列</td>
+					<td style="text-align: left">Attention Truncation（前层用全序列、后层用短序列）或 MoT（分为子序列）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">底层实现与精度</td>
+					<td style="text-align: left">Triton FlashAttention-2，BF16</td>
+					<td style="text-align: left">定制 FlashAttention-3 SLA（H100/MI300X），BF16/FP8/INT4，HBM 降 67%</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="实验与线上结果">实验与线上结果<a hidden class="anchor" aria-hidden="true" href="#实验与线上结果">#</a></h2>
+<p>本节离线评估使用前文提到的 <strong>C-NE</strong>（消费，如完播）和 <strong>E-NE</strong>（互动，如分享），越低越好。在 Meta 的生产规模下，<strong>0.03%–0.05%</strong> 的 NE 改善就已经非常显著。</p>
+<h3 id="1-掰弯-scaling-曲线">1. 掰弯 Scaling 曲线<a hidden class="anchor" aria-hidden="true" href="#1-掰弯-scaling-曲线">#</a></h3>
+<p>在超过 60 亿样本的工业数据集上，固定模型宽度（<code>d = 512</code>），把历史长度从 3K 扩到 16K、层数扩到 18 层：</p>
+<p><img alt="论文 Figure 1：对比 C-NE 改善与训练（左）、推理（右）GFLOPs 的关系。ULTRA-HSTU 的训练 scaling 斜率是原版 HSTU 的 5.3 倍，推理斜率达到 21.4 倍。" loading="lazy" src="/posts/ultra-hstu/scaling-efficiency.png"></p>
+<p><em>更陡峭的曲线意味着“每一份算力都能换来更多的效果提升”。（<a href="https://arxiv.org/abs/2602.16986">论文</a> Figure 1）</em></p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">模型</th>
+					<th style="text-align: right">历史长度</th>
+					<th style="text-align: right">层数</th>
+					<th style="text-align: right">Δ C-NE（对比 3K HSTU）</th>
+					<th style="text-align: right">训练 TFLOP</th>
+					<th style="text-align: right">推理 TFLOP</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left">原版 HSTU</td>
+					<td style="text-align: right">3,072</td>
+					<td style="text-align: right">6</td>
+					<td style="text-align: right">0.00%</td>
+					<td style="text-align: right">0.085</td>
+					<td style="text-align: right">0.118</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">原版 HSTU</td>
+					<td style="text-align: right">16,384</td>
+					<td style="text-align: right">10</td>
+					<td style="text-align: right">−0.44%</td>
+					<td style="text-align: right">1.584</td>
+					<td style="text-align: right">4.692</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>ULTRA-HSTU</strong></td>
+					<td style="text-align: right"><strong>16,384</strong></td>
+					<td style="text-align: right"><strong>18</strong></td>
+					<td style="text-align: right"><strong>−0.78%</strong></td>
+					<td style="text-align: right"><strong>0.639（−59.7%）</strong></td>
+					<td style="text-align: right"><strong>0.436（−90.7%）</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p><em>数据节选自<a href="https://arxiv.org/pdf/2602.16986v2#page=10">论文</a> Table 2，Δ C-NE 越低越好。</em></p>
+<p>在 16K 用户序列长度下，18 层的 ULTRA-HSTU 拿到了接近原版 HSTU <strong>两倍</strong>的 C-NE 收益（−0.78% vs −0.44%），但训练算力少了 <strong>59.7%</strong>，推理算力更是狂省 <strong>90.7%</strong>。</p>
+<h3 id="2-同等算力对比self-attention-依然明显强于-cross-attention">2. 同等算力对比：Self-Attention 依然明显强于 Cross-Attention<a hidden class="anchor" aria-hidden="true" href="#2-同等算力对比self-attention-依然明显强于-cross-attention">#</a></h3>
+<p>在 3,072 序列长度、<strong>相同 FLOPs 预算</strong>下，ULTRA-HSTU 全面领先各类长短序列 Baseline Models（表中正值表示比 ULTRA-HSTU 差）：</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: left">模型</th>
+					<th style="text-align: left">Attention 类型</th>
+					<th style="text-align: right">Δ C-NE</th>
+					<th style="text-align: right">Δ E-NE</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>ULTRA-HSTU</strong></td>
+					<td style="text-align: left">稀疏 Self-Attention（SLA）</td>
+					<td style="text-align: right"><strong>0.00%</strong></td>
+					<td style="text-align: right"><strong>0.00%</strong></td>
+			</tr>
+			<tr>
+					<td style="text-align: left">原版 HSTU</td>
+					<td style="text-align: left">Full Self-Attention</td>
+					<td style="text-align: right">+0.43%</td>
+					<td style="text-align: right">+0.04%</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">Transformer</td>
+					<td style="text-align: left">Full Self-Attention</td>
+					<td style="text-align: right">+0.57%</td>
+					<td style="text-align: right">+0.59%</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">STCA（抖音）</td>
+					<td style="text-align: left">Cross-Attention</td>
+					<td style="text-align: right">+0.94%</td>
+					<td style="text-align: right">+0.74%</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">SASRec</td>
+					<td style="text-align: left">Self-Attention</td>
+					<td style="text-align: right">+1.12%</td>
+					<td style="text-align: right">+1.28%</td>
+			</tr>
+			<tr>
+					<td style="text-align: left">DIN</td>
+					<td style="text-align: left">Target-aware Pooling</td>
+					<td style="text-align: right">+1.41%</td>
+					<td style="text-align: right">+1.91%</td>
+			</tr>
+	</tbody>
+</table>
+<p><em>数据来自论文 Table 1。</em></p>
+<p>这里最值得注意的结论是：<strong>在同等算力下，保留历史间交互的 self-attention 显著优于纯 cross-attention（STCA）</strong>，消费和互动分别拉开 0.94% 和 0.74% 的差距；而 ULTRA-HSTU 又因为把算力省下来堆进了更深的层数，比原版 HSTU 多赢出 0.43% C-NE。</p>
+<h3 id="3-线上-ab-test">3. 线上 A/B Test<a hidden class="anchor" aria-hidden="true" href="#3-线上-ab-test">#</a></h3>
+<p>Meta 在日活数十亿的视频推荐平台上，用数百张 H100 训练的 18 层 ULTRA-HSTU 替换了线上原版 HSTU，经过 30 天 A/B Test：</p>
+<ul>
+<li><strong>消费指标</strong>（如观看时长 / 完播）：<strong>+4.11%</strong></li>
+<li><strong>三项互动指标</strong>（点赞 / 评论 / 分享）：<strong>+2.27% / +4.34% / +8.2%</strong></li>
+</ul>
+<hr>
+<h2 id="我的一些想法">我的一些想法<a hidden class="anchor" aria-hidden="true" href="#我的一些想法">#</a></h2>
+<h3 id="1-把算力花在信噪比最高的地方">1. 把算力花在信噪比最高的地方<a hidden class="anchor" aria-hidden="true" href="#1-把算力花在信噪比最高的地方">#</a></h3>
+<p>ULTRA-HSTU 的几项核心模型设计，其实共享同一个思路——<strong>按信息价值分配算力</strong>：</p>
+<ul>
+<li>让最近的行为通过全局窗口（<code>K₂</code>）attend 整条历史，早期历史只做局部 attend（<code>K₁</code>）；</li>
+<li>用 Attention Truncation 让更深的 Attention Layers 只处理近期行为子序列和候选 item；</li>
+<li>用 MoT 把稀疏高价值的点赞分享从海量浏览里“抢救”出来单独建模。</li>
+</ul>
+<h3 id="2-局限与问题">2. 局限与问题<a hidden class="anchor" aria-hidden="true" href="#2-局限与问题">#</a></h3>
+<ul>
+<li><strong>系统工程门槛极高</strong>：这套惊人的 Throughput 增益离不开针对 H100/MI300X 手写的 SLA GPU kernel、融合 FP8 GEMM、INT4 推理 Quantization 和自定义 Rematerialization。在 Meta 的集群规模下投入产出比极高，但如果这些底层代码不开源，中小团队很难完整复现。</li>
+<li><strong>Self-Attention + Cross-Attention 混合架构会怎样？</strong> 论文对比了纯 self-attention 和纯 cross-attention。如果前几层用 self-attention 建模历史上下文，后面深层换成 cross-attention 给候选打分，在同等算力下能不能找到更优解？这会是一个很有意思的实验。</li>
+<li><strong>依然依赖超大的 Atomic Item ID 表</strong>：和<a href="../hstu/">上一篇 HSTU</a> 中提到的问题一样，ULTRA-HSTU 依然建立在庞大的 item ID embedding table 之上（大到 CPU 到 GPU 的传输都成了瓶颈，不得不上 INT4 Quantization）。未来如果能把 ULTRA-HSTU 高效的长序列骨架，和 <a href="../tiger-generative-retrieval/">TIGER</a>、<a href="../onerec/">OneRec</a>、<a href="../plum/">PLUM</a> 中的 <strong>Semantic ID</strong> 结合起来，或许能同时解决冷启动和显存压力。</li>
+</ul>
+<h3 id="3-行业大趋势">3. 行业大趋势<a hidden class="anchor" aria-hidden="true" href="#3-行业大趋势">#</a></h3>
+<p>现在工业界做超长用户序列 Ranking，已经分化出两条清晰路线：一条是以字节抖音 <strong>STCA</strong> 为代表的 <strong>Cross-Attention 路线</strong>，彻底放弃历史间交互，换取极致的 <code>O(L)</code> 速度；另一条则是 Meta <strong>ULTRA-HSTU</strong> 代表的 <strong>稀疏 Self-Attention + Model-System Co-Design 路线</strong>，在保住 Self-Attention 表达力的同时，通过 SLA、Attention Truncation 和定制 GPU kernel，让超长用户序列 Self-Attention 建模成为现实。</p>
+<p>大推荐系统正在走上和 LLM（如 DeepSeek-V2/V3）类似的道路——<strong>算法建模、大规模 ML Infra 和底层硬件的深度协同设计</strong>。</p>
+<hr>
+<h2 id="参考文献">参考文献<a hidden class="anchor" aria-hidden="true" href="#参考文献">#</a></h2>
+<ol>
+<li>Ding et al. <strong><a href="https://arxiv.org/abs/2602.16986">Bending the Scaling Law Curve in Large-Scale Recommendation Systems (ULTRA-HSTU)</a></strong>. Meta Recommendation Systems, arXiv, 2026。</li>
+<li>Zhai et al. <strong><a href="https://arxiv.org/abs/2402.17152">Actions Speak Louder than Words: Trillion-Parameter Sequential Transducers for Generative Recommendations (HSTU)</a></strong>. ICML 2024。— <a href="../hstu/">我的解读</a></li>
+<li>Guan et al. <strong><a href="https://arxiv.org/abs/2511.06077">Make It Long, Keep It Fast: End-to-End 10K Long User Behavior Sequence Modeling for Billion-Scale Douyin Recommendation (STCA)</a></strong>. ByteDance, WWW 2026。</li>
+<li>Shah et al. <strong><a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision</a></strong>. NeurIPS 2024。</li>
+<li>DeepSeek-AI. <strong><a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a></strong>. arXiv 2024。</li>
+</ol>
+<hr>
+<p>#ai #推荐系统 #生成式推荐 #hstu #ultra-hstu #ranking #scalinglaw #meta #人工智能 #ai学习 #大模型</p>
+<p>如果你觉得本文有帮助，欢迎<a href="https://www.rednote.com/user/profile/61d67d89000000001000c76b">点赞关注</a>支持！</p>
+<p>If you like this post, consider star <a href="https://github.com/sleepingbear-ai/sleepingbear-ai.github.io">the repo</a>.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://sleepingbear-ai.github.io/tags/ai/">AI</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/">推荐系统</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/%E7%94%9F%E6%88%90%E5%BC%8F%E6%8E%A8%E8%8D%90/">生成式推荐</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/hstu/">Hstu</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/ultra-hstu/">Ultra-Hstu</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/ranking/">Ranking</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/scalinglaw/">Scalinglaw</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/meta/">Meta</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">人工智能</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/ai%E5%AD%A6%E4%B9%A0/">Ai学习</a></li>
+      <li><a href="https://sleepingbear-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/">大模型</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://sleepingbear-ai.github.io/">Welcome to the Blog of SleepingBear</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

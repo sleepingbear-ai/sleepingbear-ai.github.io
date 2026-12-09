@@ -6,8 +6,85 @@
     <description>Recent content in Tags on Welcome to the Blog of SleepingBear</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 17 Nov 2026 10:00:00 -0800</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:35:00 -0800</lastBuildDate>
     <atom:link href="https://sleepingbear-ai.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI</title>
+      <link>https://sleepingbear-ai.github.io/tags/ai/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/ai/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ai学习</title>
+      <link>https://sleepingbear-ai.github.io/tags/ai%E5%AD%A6%E4%B9%A0/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/ai%E5%AD%A6%E4%B9%A0/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Hstu</title>
+      <link>https://sleepingbear-ai.github.io/tags/hstu/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/hstu/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Meta</title>
+      <link>https://sleepingbear-ai.github.io/tags/meta/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/meta/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ranking</title>
+      <link>https://sleepingbear-ai.github.io/tags/ranking/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/ranking/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Scalinglaw</title>
+      <link>https://sleepingbear-ai.github.io/tags/scalinglaw/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/scalinglaw/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ultra-Hstu</title>
+      <link>https://sleepingbear-ai.github.io/tags/ultra-hstu/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/ultra-hstu/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>人工智能</title>
+      <link>https://sleepingbear-ai.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>大模型</title>
+      <link>https://sleepingbear-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>推荐系统</title>
+      <link>https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>生成式推荐</title>
+      <link>https://sleepingbear-ai.github.io/tags/%E7%94%9F%E6%88%90%E5%BC%8F%E6%8E%A8%E8%8D%90/</link>
+      <pubDate>Tue, 08 Dec 2026 14:35:00 -0800</pubDate>
+      <guid>https://sleepingbear-ai.github.io/tags/%E7%94%9F%E6%88%90%E5%BC%8F%E6%8E%A8%E8%8D%90/</guid>
+      <description></description>
+    </item>
     <item>
       <title>塞涅卡</title>
       <link>https://sleepingbear-ai.github.io/tags/%E5%A1%9E%E6%B6%85%E5%8D%A1/</link>
@@ -51,13 +128,6 @@
       <description></description>
     </item>
     <item>
-      <title>AI</title>
-      <link>https://sleepingbear-ai.github.io/tags/ai/</link>
-      <pubDate>Wed, 21 Oct 2026 12:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/ai/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Aiagents</title>
       <link>https://sleepingbear-ai.github.io/tags/aiagents/</link>
       <pubDate>Wed, 21 Oct 2026 12:00:00 -0700</pubDate>
@@ -93,20 +163,6 @@
       <description></description>
     </item>
     <item>
-      <title>人工智能</title>
-      <link>https://sleepingbear-ai.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</link>
-      <pubDate>Wed, 21 Oct 2026 12:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Ai学习</title>
-      <link>https://sleepingbear-ai.github.io/tags/ai%E5%AD%A6%E4%B9%A0/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/ai%E5%AD%A6%E4%B9%A0/</guid>
-      <description></description>
-    </item>
-    <item>
       <title>Dlrm</title>
       <link>https://sleepingbear-ai.github.io/tags/dlrm/</link>
       <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
@@ -118,48 +174,6 @@
       <link>https://sleepingbear-ai.github.io/tags/generativerecommender/</link>
       <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
       <guid>https://sleepingbear-ai.github.io/tags/generativerecommender/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Hstu</title>
-      <link>https://sleepingbear-ai.github.io/tags/hstu/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/hstu/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Meta</title>
-      <link>https://sleepingbear-ai.github.io/tags/meta/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/meta/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Scalinglaw</title>
-      <link>https://sleepingbear-ai.github.io/tags/scalinglaw/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/scalinglaw/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>大模型</title>
-      <link>https://sleepingbear-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>推荐系统</title>
-      <link>https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>生成式推荐</title>
-      <link>https://sleepingbear-ai.github.io/tags/%E7%94%9F%E6%88%90%E5%BC%8F%E6%8E%A8%E8%8D%90/</link>
-      <pubDate>Sun, 20 Sep 2026 10:00:00 -0700</pubDate>
-      <guid>https://sleepingbear-ai.github.io/tags/%E7%94%9F%E6%88%90%E5%BC%8F%E6%8E%A8%E8%8D%90/</guid>
       <description></description>
     </item>
     <item>
